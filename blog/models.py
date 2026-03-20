@@ -1,6 +1,13 @@
 from django.db import models, MinlengthValidator
 
 # Create your models here.
+class Tag(models.Model):
+    caption = models.CharField(max_length=20)
+
+    def __str__(self):
+        return self.caption
+    
+
 class Author(models.Model):
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
@@ -17,7 +24,7 @@ class Post(models.Model):
     content = models.TextField( validators=[MinlengthValidator(10)])
     image_name = models.CharField(max_length=100)
     slug = models.SlugField(unique=True , db_index=True)
-    
+    tags = models.ManyToManyField(Tag, blank=True)
 
     def __str__(self):
         return self.title
