@@ -1,4 +1,5 @@
-from django.db import models, MinlengthValidator
+from django.db import models
+from django.core.validators import MinLengthValidator
 
 # Create your models here.
 class Tag(models.Model):
@@ -21,7 +22,7 @@ class Post(models.Model):
     author = models.ForeignKey(Author, on_delete=models.SET_NULL, null=True, related_name="posts" )
     date = models.DateField(auto_now = True)
     excerpt = models.CharField(max_length=200)
-    content = models.TextField( validators=[MinlengthValidator(10)])
+    content = models.TextField( validators=[MinLengthValidator(10)])
     image_name = models.CharField(max_length=100)
     slug = models.SlugField(unique=True , db_index=True)
     tags = models.ManyToManyField(Tag, blank=True)
