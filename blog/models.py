@@ -23,7 +23,7 @@ class Post(models.Model):
     date = models.DateField(auto_now = True)
     excerpt = models.CharField(max_length=200)
     content = models.TextField( validators=[MinLengthValidator(10)])
-    image_name = models.CharField(max_length=100)
+    image = models.ImageField(upload_to="posts", blank=True, null=True)
     slug = models.SlugField(unique=True , db_index=True)
     tags = models.ManyToManyField(Tag, blank=True)
 

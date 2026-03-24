@@ -1,36 +1,10 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from datetime import datetime
 
+from .models import Post
+
 all_post = [
-    {
-        "slug": "hike-in-the-mountains",
-        "title": "Mountain Hiking",
-        "image": "mountains.jpg",
-        "author": "Tanmay",
-        "date": datetime(2026, 3, 16),
-        "excerpt": "there's nothing like the views you get when hiking in the mountains ! and i wasn't even prepared for what happened whilst i was enjoying the view!",
-        "content": "The full content of the post goes here."
-    },
-
-    {
-        "slug": "programming-is-fun",
-        "title": "Programming",
-        "image": "coding.jpg",
-        "author": "Tanmay",
-        "date": datetime(2026, 3, 17),
-        "excerpt": "A brief description of the post.",
-        "content": "The full content of the post goes here."
-    },
-
-    {
-        "slug": "traveling-the-world",
-        "title": "Traveling",
-        "image": "woods.jpg",
-        "author": "Tanmay",
-        "date": datetime(2026, 3, 18),
-        "excerpt": "A brief description of the post.",
-        "content": "The full content of the post goes here."
-    }
+    
 ]
 
 def get_date(post):
@@ -45,12 +19,11 @@ def starting_page(request):
         })
 
 def posts(request):
-    return render(request , "blog/all-posts.html" , {
-        "all_posts": all_post
-    }) 
+    all_posts = Post.objects.all()
+    return render(request, "blog/all-posts.html", {"posts": all_posts})
 
-def post_detail(request , slug):
-   identified_post = next(post for post in all_post if post["slug"] == slug )
-   return render(request , "blog/post-detail.html", {
-       "post": identified_post
-   })
+
+def post_detail(request, slug):
+    post = get_object_or_404(Post, slug=slug)
+    return render(request, "blog/post-detail.html", {"post": post})
+   
